@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 MacOS Power Uninstaller</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div>
+                    <h1>🔥 POWER UNINSTALLER</h1>
+                    <p class="subtitle">Tamamen Temizle - İzleri Sil</p>
+                </div>
+                <div class="header-buttons">
+                    <button id="settingsBtn" class="btn btn-settings" title="Ayarlar">
+                        ⚙️ Ayarlar
+                    </button>
+                    <button id="shutdownBtn" class="btn btn-shutdown" title="Uygulama ve Terminal'ı Kapat">
+                        ❌ Uygulamayı Kapat
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="apps">📦 Uygulamalar</button>
+            <button class="tab-btn" data-tab="browser">🌍 Tarayıcı Geçmişi</button>
+        </div>
+
+        <!-- Apps Tab -->
+        <div id="appsTab" class="tab-content active">
+            <div class="controls">
+                <button id="refreshBtn" class="btn btn-primary">🔄 Uygulamaları Yenile</button>
+                <div class="stats">
+                    <span id="appCount">0</span> uygulama yüklü
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Uygulama ara..." />
+            </div>
+
+            <div id="loadingSpinner" class="loading">
+                <div class="spinner"></div>
+                <p>Uygulamalar taranıyor...</p>
+            </div>
+
+            <div id="appList" class="app-list">
+                <!-- Uygulamalar buraya yüklenecek -->
+            </div>
+        </div>
+
+        <!-- Browser Tab -->
+        <div id="browserTab" class="tab-content">
+            <div class="controls">
+                <button id="refreshBrowserBtn" class="btn btn-primary">🔄 Geçmişi Yenile</button>
+                <div class="stats">
+                    <span id="siteCount">0</span> site bulundu
+                </div>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="searchSiteInput" placeholder="🔍 Site ara..." />
+            </div>
+
+            <div id="loadingBrowserSpinner" class="loading">
+                <div class="spinner"></div>
+                <p>Tarayıcı geçmişi taranıyor...</p>
+            </div>
+
+            <div id="siteList" class="site-list">
+                <!-- Siteler buraya yüklenecek -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Detay Modal -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalAppName"></h2>
+            <div class="app-info">
+                <p><strong>Konum:</strong> <span id="modalAppPath"></span></p>
+                <p><strong>Versiyon:</strong> <span id="modalAppVersion"></span></p>
+                <p><strong>Boyut:</strong> <span id="modalAppSize"></span></p>
+                <p><strong>Bundle ID:</strong> <span id="modalAppBundleId"></span></p>
+            </div>
+            
+            <div id="relatedFilesSection">
+                <h3>🗑️ Silinecek Dosyalar (<span id="relatedFilesCount">0</span>)</h3>
+                <div id="loadingRelated" class="loading-small">
+                    <div class="spinner-small"></div>
+                    <p>İlişkili dosyalar taranıyor...</p>
+                </div>
+                <div id="relatedFilesList" class="related-files"></div>
+            </div>
+
+            <div class="password-section">
+                <label for="passwordInput">🔒 macOS Şifreniz:</label>
+                <input type="password" id="passwordInput" placeholder="Admin şifrenizi girin..." />
+                <p class="password-hint">⚠️ Sudo işlemleri için admin şifreniz gerekli</p>
+            </div>
+
+            <div class="modal-actions">
+                <button id="uninstallBtn" class="btn btn-danger">🗑️ TAMAMEN SİL</button>
+                <button id="cancelBtn" class="btn btn-secondary">İptal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Site Cleanup Modal -->
+    <div id="siteModal" class="modal">
+        <div class="modal-content">
+            <span class="close-site">&times;</span>
+            <h2 id="modalSiteName"></h2>
+            <div class="site-info">
+                <p><strong>Domain:</strong> <span id="modalSiteDomain"></span></p>
+                <p><strong>Ziyaret Sayısı:</strong> <span id="modalSiteVisits"></span></p>
+                <p><strong>Son Ziyaret:</strong> <span id="modalSiteLastVisit"></span></p>
+                <p><strong>Tarayıcılar:</strong> <span id="modalSiteBrowsers"></span></p>
+            </div>
+            
+            <div class="warning-box">
+                <h3>⚠️ Silinecek Veriler:</h3>
+                <ul>
+                    <li>📋 Tarayıcı geçmişi (history)</li>
+                    <li>🍪 Çerezler (cookies)</li>
+                    <li>📦 Cache dosyaları</li>
+                    <li>💾 Local Storage</li>
+                    <li>📊 Session Storage</li>
+                    <li>🗄️ Veritabanları (IndexedDB)</li>
+                    <li>🔒 Oturum bilgileri</li>
+                </ul>
+            </div>
+
+            <div class="password-section">
+                <label for="sitePasswordInput">🔒 macOS Şifreniz:</label>
+                <input type="password" id="sitePasswordInput" placeholder="Admin şifrenizi girin..." />
+                <p class="password-hint">⚠️ Tarayıcı verilerini temizlemek için gerekli</p>
+            </div>
+
+            <div class="modal-actions">
+                <button id="cleanupSiteBtn" class="btn btn-danger">🧹 TÜM VERİLERİ TEMİZLE</button>
+                <button id="cancelSiteBtn" class="btn btn-secondary">İptal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sonuç Modal -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <span class="close-result">&times;</span>
+            <h2 id="resultTitle"></h2>
+            <div id="resultContent" class="result-content"></div>
+            <button id="closeResultBtn" class="btn btn-primary">Tamam</button>
+        </div>
+    </div>
+
+    <!-- Ayarlar Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content settings-modal">
+            <span class="close-settings">&times;</span>
+            <h2>⚙️ Uygulama Ayarları</h2>
+            
+            <div class="settings-section">
+                <h3>🔒 Şifre Yönetimi</h3>
+                <p class="settings-desc">
+                    macOS şifrenizi kaydederseniz, her işlemde tekrar şifre girmenize gerek kalmaz. 
+                    Şifreniz güvenli bir şekilde şifrelenip saklanır.
+                </p>
+                
+                <div id="passwordStatusSection">
+                    <div id="passwordNotSaved" style="display: none;">
+                        <div class="status-badge status-warning">
+                            ⚠️ Şifre kaydedilmemiş - Her işlemde şifre istenecek
+                        </div>
+                        
+                        <div class="password-input-section">
+                            <label for="settingsPasswordInput">🔐 macOS Şifrenizi Girin:</label>
+                            <input type="password" id="settingsPasswordInput" placeholder="Şifrenizi girin..." class="settings-input" />
+                            <button id="savePasswordBtn" class="btn btn-primary" style="margin-top: 10px;">
+                                ✅ Şifreyi Kaydet ve Koru
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="passwordSaved" style="display: none;">
+                        <div class="status-badge status-success">
+                            ✅ Şifre güvenli bir şekilde kaydedildi
+                        </div>
+                        <p class="settings-info">
+                            Artık her işlemde şifre girmenize gerek yok! Kaydedilen şifre otomatik kullanılacak.
+                        </p>
+                        <button id="deletePasswordBtn" class="btn btn-danger" style="margin-top: 10px;">
+                            🗑️ Kaydedilen Şifreyi Sil
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="settings-section">
+                <h3>🛡️ Güvenlik Notları</h3>
+                <ul class="security-notes">
+                    <li>• Şifreniz Fernet encryption ile şifrelenir</li>
+                    <li>• Sadece siz erişebilirsiniz (chmod 600)</li>
+                    <li>• Şifre asla plain text olarak saklanmaz</li>
+                    <li>• İstediğiniz zaman silebilirsiniz</li>
+                    <li>• Uygulama kapatılınca bile kayıtlı kalır</li>
+                </ul>
+            </div>
+            
+            <div class="modal-actions">
+                <button id="closeSettingsBtn" class="btn btn-secondary">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

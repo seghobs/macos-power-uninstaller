@@ -1,0 +1,112 @@
+╔══════════════════════════════════════════════════════════════╗
+║     🔥 MACOS POWER UNINSTALLER - HIZLI BAŞLANGIÇ           ║
+╚══════════════════════════════════════════════════════════════╝
+
+📦 ÇALIŞT TIRMA:
+
+   1️⃣  "🔥 Başlat.command" dosyasına ÇİFT TIKLAYIN
+   
+   2️⃣  Terminal penceresi açılacak ve uygulama başlayacak
+   
+   3️⃣  Tarayıcınız otomatik olarak açılacak
+   
+   4️⃣  http://localhost:4747 adresinde çalışıyor
+
+
+🎨 İKON ATAMA (Opsiyonel):
+
+   • Başlat.command'a sağ tıklayın → Get Info (⌘+I)
+   • Sol üstteki Terminal simgesine tıklayın
+   • 🔥 emojisini kopyalayıp yapıştırın (⌘+V)
+   • Veya güzel bir .png/.icns ikon sürükleyin
+
+
+⚙️ İLK KURULUM (Otomatik):
+
+   • Python3 yüklü olmalı (genellikle macOS'ta hazır gelir)
+   • İlk çalıştırmada:
+     - Sanal ortam (venv) otomatik oluşturulur
+     - Flask ve tüm kütüphaneler otomatik yüklenir
+     - Biraz zaman alır (sadece ilk seferde)
+   • Sonraki çalıştırmalarda çok hızlı başlar!
+
+
+🎯 ÖZELLİKLER:
+
+   🔒 ŞİFRE YÖNETİMİ (YENİ!):
+      • Bir kere şifrenizi kaydedin
+      • Artık sürekli şifre istenmez!
+      • Tüm işlemler otomatik yapılır
+      • Fernet encryption ile güvenli
+      • İstediğiniz zaman silebilirsiniz
+
+   📦 UYGULAMALAR SEKMESİ:
+      • Yüklü tüm uygulamaları listeler
+      • Uygulama + TÜM ilişkili dosyaları siler
+      • Preferences, cache, logs, containers...
+
+   🌍 TARAYICI GEÇMİŞİ SEKMESİ:
+      • Chrome, Safari, Firefox geçmişini tarar
+      • Site bazlı TAM TEMİZLİK:
+         - Geçmiş (history)
+         - Çerezler (cookies)  
+         - Cache
+         - LocalStorage
+         - SessionStorage
+         - IndexedDB
+         - Veritabanları
+         - Oturum bilgileri
+      • Site sanki hiç ziyaret edilmemiş gibi olur!
+
+
+🎯 İLK ADIM - ŞİFRE KAYDET (ÖNERİLİR!):
+
+   1️⃣  Sağ üstteki "⚙️ Ayarlar" butonuna tıklayın
+   2️⃣  macOS şifrenizi girin
+   3️⃣  "✅ Şifreyi Kaydet ve Koru" butonuna basın
+   4️⃣  HAZIR! Artık sürekli şifre sorulmaz 🎉
+
+   🔒 GÜVENLİK:
+      • Şifreniz şifrelenip saklanır
+      • Sadece siz erişebilirsiniz
+      • İstediğiniz zaman silebilirsiniz
+
+⚠️ ÖNEMLİ UYARILAR:
+
+   ⚠️  Silme işlemleri GERİ ALINAMAZ!
+   ⚠️  İlk kullanımda şifrenizi kaydedin (kolaylık için)
+   ⚠️  Sistem uygulamalarını SİLMEYİN!
+   ⚠️  Önemli verileri YEDEKLEYİN!
+
+
+🛑 KAPATMA:
+
+   • Web sayfasındaki "❌ Uygulamayı Kapat" butonuna basın
+   • Terminal penceresi OTOMATIİK kapanacak!
+   • Alternatif: Terminal'de Ctrl+C yapabilirsiniz
+
+
+💡 İPUÇLARI:
+
+   ✅ İlk kullanımda şifrenizi kaydedin - büyük kolaylık!
+   ✅ Uygulama PORT 4747'de çalışıyor
+   ✅ Tarayıcıda manuel açmak için: http://localhost:4747
+   ✅ Ayarlardan şifrenizi istediğiniz zaman silebilirsiniz
+
+
+📞 SORUN GİDERME:
+
+   "Python3 bulunamadı" hatası:
+   → Terminal'de: brew install python3
+
+   "Flask yüklenemedi" hatası:
+   → Terminal'de: pip3 install Flask
+
+   "Port zaten kullanımda" hatası:
+   → Başka bir uygulama port 4747'yi kullanıyor
+   → app.py dosyasında PORT değerini değiştirin
+
+
+═══════════════════════════════════════════════════════════════
+
+Made with 🔥 for macOS power users
